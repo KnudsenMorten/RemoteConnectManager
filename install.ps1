@@ -92,8 +92,11 @@ Get-ChildItem $root -Directory | Where-Object FullName -ne $target | Sort-Object
     ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
 # "git pull" in this folder must get the released version, also when the folder was cloned from a test branch that has stopped.
 # A folder with changes that aren't released is a developer's, and is left alone.
-git merge-base --is-ancestor HEAD refs/remotes/origin/release 2>$null
-if ($LASTEXITCODE -eq 0 -and (git symbolic-ref --quiet --short HEAD)) { git branch --quiet --set-upstream-to=origin/release 2>$null }
+# The Community edition has no such branch, and Windows PowerShell stops at any error text from git.
+if (git rev-parse --verify --quiet refs/remotes/origin/release) {
+    git merge-base --is-ancestor HEAD refs/remotes/origin/release
+    if ($LASTEXITCODE -eq 0 -and (git symbolic-ref --quiet --short HEAD)) { git branch --quiet --set-upstream-to=origin/release }
+}
 $global:LASTEXITCODE = 0
 Write-Output "INSTALLED $exe"
 if ($Setup) { Start-Process $exe "--setup `"$Setup`"" }
