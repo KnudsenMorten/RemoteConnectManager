@@ -1,0 +1,13 @@
+const host = window.chrome.webview;
+const term = new Terminal({ fontFamily: 'Cascadia Mono, Consolas, monospace', fontSize: 14, scrollback: 5000, theme: { background: '#17212f', foreground: '#e2e8f0' } });
+const fit = new FitAddon.FitAddon();
+term.loadAddon(fit);
+term.open(document.getElementById('t'));
+const send = (type, extra) => host.postMessage({ type, ...extra });
+term.onData(data => send('input', { data }));
+term.onResize(size => send('size', { cols: size.cols, rows: size.rows }));
+new ResizeObserver(() => fit.fit()).observe(document.getElementById('t'));
+host.addEventListener('message', e => term.write(Uint8Array.from(atob(e.data), c => c.charCodeAt(0))));
+fit.fit();
+term.focus();
+send('ready', { cols: term.cols, rows: term.rows });

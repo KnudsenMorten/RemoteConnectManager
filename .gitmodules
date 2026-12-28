@@ -1,0 +1,3 @@
+[submodule "external/keeper-sdk-dotnet"]
+	path = external/keeper-sdk-dotnet
+	url = https://github.com/Keeper-Security/keeper-sdk-dotnet.git

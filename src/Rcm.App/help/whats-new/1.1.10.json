@@ -1,0 +1,42 @@
+{
+  "version": "1.1.10",
+  "date": "2026-12-27",
+  "type": "feature",
+  "summary": "Install from Invardia, and manage your admins in RCM.",
+  "new": [
+    {
+      "title": "Admins",
+      "text": "In Pro, the new window Admins shows who has access and how many admins your licence has. You can take access away, and a Keeper administrator can disable a person and enable them again."
+    },
+    {
+      "title": "Install and update from Invardia",
+      "text": "RCM gets its newest version from invardia.com, and installs it only when Invardia has signed the list it is in."
+    },
+    {
+      "title": "One program for Community and Pro",
+      "text": "RCM from invardia.com is Community without a licence, and Pro with a licence or a trial. You don't install it again."
+    },
+    {
+      "title": "Help when Defender blocks RCM",
+      "text": "Questions and answers now has the exclusions your IT department can add."
+    },
+    {
+      "title": "Help about import",
+      "text": "A new page shows the files RCM can import: a CSV list of servers, and an export from Rocket Remote Desktop. The import of passwords is removed."
+    }
+  ],
+  "fixes": [
+    {
+      "title": "RCM could freeze when you closed a session",
+      "text": "Closing a Remote Desktop session could freeze RCM, because of a fault in Windows' own Remote Desktop control. RCM now works around it."
+    },
+    {
+      "title": "A closed session that may still be open",
+      "text": "If a server doesn't confirm it within 10 seconds after you close a session, the bottom line says that the session may still be open there. You can connect to it again meanwhile."
+    },
+    {
+      "title": "Keeper regions in the help",
+      "text": "The help now names all the Keeper regions you can choose, not only Europe."
+    }
+  ]
+}

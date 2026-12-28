@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Keeper guards its Windows Hello code with this symbol, although the code also runs on .NET 10. -->
+    <DefineConstants>$(DefineConstants);NET472_OR_GREATER</DefineConstants>
+    <KeeperSource>..\..\external\keeper-sdk-dotnet</KeeperSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rcm.Core\Rcm.Core.csproj" />
+    <ProjectReference Include="$(KeeperSource)\KeeperSdk\KeeperSdk.csproj" />
+    <PackageReference Include="PeterO.Cbor" Version="4.5.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <!-- Keeper's SDK pulls in 10.0.14 of this, which has known security holes. Use the newest patch. -->
+    <PackageReference Include="System.Formats.Cbor" Version="10.0.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- MIT licensed source from Keeper Security, compiled unchanged from the pinned submodule. -->
+    <Compile Include="$(KeeperSource)\KeeperBiometrics\*.cs" LinkBase="Keeper" />
+    <Compile Include="$(KeeperSource)\Cli\InputManager.cs;$(KeeperSource)\Cli\KeeperLoginFlow.cs;$(KeeperSource)\Cli\WinWebAuthN.cs;$(KeeperSource)\Cli\Utils.cs" LinkBase="Keeper" />
+  </ItemGroup>
+</Project>

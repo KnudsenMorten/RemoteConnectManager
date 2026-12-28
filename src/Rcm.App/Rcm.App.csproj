@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AssemblyName>RemoteConnectManager</AssemblyName>
+    <RootNamespace>Rcm.App</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>rcm.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3485.44" />
+    <ProjectReference Include="..\Rcm.Core\Rcm.Core.csproj" />
+    <ProjectReference Include="..\Rcm.Keeper\Rcm.Keeper.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="terminal\**;help\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Pro copies it to a folder for many PCs. -->
+    <Content Condition="Exists('..\..\LICENSE-PRO')" Include="..\..\installer\Install-RCM.ps1" Link="Install-RCM.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="rcm.ico" />
+    <InternalsVisibleTo Include="Rcm.Smoke" />
+  </ItemGroup>
+  <!-- The last number of the version is the number of changes since 1.0, so it goes up by itself. -->
+  <Target Name="CountChanges" BeforeTargets="GetAssemblyVersion">
+    <Exec Command="git rev-list --count c53606d..HEAD" WorkingDirectory="$(MSBuildThisFileDirectory)" ConsoleToMSBuild="true" StandardOutputImportance="low" StandardErrorImportance="low" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="Changes" />
+      <Output TaskParameter="ExitCode" PropertyName="ChangesExitCode" />
+    </Exec>
+    <PropertyGroup Condition="'$(ChangesExitCode)' == '0'">
+      <Version>1.1.$(Changes)</Version>
+    </PropertyGroup>
+    <!-- The published Community edition has its own history, so its version is written in a file. -->
+    <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)..\..\VERSION')">
+      <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\VERSION').Trim())</Version>
+    </PropertyGroup>
+  </Target>
+  <ItemGroup>
+    <!-- Where "Update" looks: the clone this copy was built from, or the website when it is built for the setup file (-p:ForSetup=true). -->
+    <AssemblyMetadata Condition="'$(ForSetup)' == 'true'" Include="UpdateList" Value="https://invardia.com/rcm/latest.json" />
+    <AssemblyMetadata Condition="'$(ForSetup)' != 'true'" Include="SourceFolder" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..'))" />
+  </ItemGroup>
+</Project>

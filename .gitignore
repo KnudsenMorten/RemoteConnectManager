@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+
+# Customer data, exports and secrets must never be committed
+*.rde
+*.rdp
+*.dash
+*.csv
+*.xlsx
+*.pfx
+*.p12
+*.pem
+*.key
+*.ppk
+*.dat
+config.json
+*.keeper
+# Windows ignores case, so the line above would also hide this folder.
+!src/Rcm.Keeper/
+shots/
+smoke/
+publish-signin/
