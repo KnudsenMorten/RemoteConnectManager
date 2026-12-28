@@ -13,6 +13,8 @@ RCM is made by [Invardia](https://invardia.com) (2linkIT ApS). The Community edi
 - Locks after 15 minutes without use, and when Windows locks. Your sessions stay connected.
 - Imports servers from a CSV file, and servers and accounts from Rocket Remote Desktop (`.rde`).
 
+**Not tried yet:** we have tested the import from CSV with invented data, but not with a real Keeper vault. Signing in to a server with a Microsoft work account (Entra ID), with an SSH key, or with Restricted Admin is in the program, but not tried on a real server.
+
 ## What you need
 
 - Windows 11 on a PC you trust
@@ -27,7 +29,7 @@ cd C:\Repos\RCM
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-This builds RCM on your PC, installs it for you only and adds it to the Start menu. It needs no administrator. RCM then shows **Update available** when there is a new version.
+This builds RCM on your PC, installs it for you only and adds it to the Start menu. It needs no administrator. When there is a new version, RCM shows **Update available**. Click it, and RCM gets the new code from GitHub into this folder, the same as `git pull`, and builds it on your PC.
 
 To look at it first with invented servers, run `dotnet run --project src/Rcm.App -- --demo`. It saves nothing and connects to nothing.
 
