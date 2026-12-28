@@ -42,6 +42,10 @@ To look at it first with invented servers, run `dotnet run --project src/Rcm.App
 
 **Help** in RCM has the full documentation.
 
+## Help
+
+Ask under [Issues](https://github.com/KnudsenMorten/RemoteConnectManager/issues). Everyone can read them, so never write passwords, server names or addresses there, and look at your screenshots before you add them.
+
 ## Security
 
 - RCM signs in to Keeper as you, with Keeper's own .NET SDK, and only to Keeper's own servers.
