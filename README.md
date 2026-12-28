@@ -69,7 +69,7 @@ The security is the same in Community and Pro. If you find a security problem, w
 | Install on many PCs with a licence | No | Yes |
 | Help | [Issues](https://github.com/KnudsenMorten/RemoteConnectManager/issues) here on GitHub | support@invardia.com |
 
-Pro isn't for sale yet.
+Read about Pro, start a free 60-day trial or buy it on [invardia.com](https://invardia.com/products/remote-connect-manager/).
 
 ## Licence
 
